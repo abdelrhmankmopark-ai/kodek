@@ -100,9 +100,53 @@ body[data-theme="dark"] .modal input{background:#17191d;color:#f3f0e8;border-col
 body[data-theme="dark"] .close{color:#f3f0e8}
 @media(max-width:760px){.hero{padding:52px 0 38px;gap:30px}.visual{min-height:285px}.stats{margin-bottom:48px}.courses,.paths{gap:14px}.cta{padding:28px}}
 @media(max-width:520px){.nav{height:66px}.hero{padding-top:38px}.hero h1{font-size:35px}.hero p{font-size:14px}.visual{min-height:245px;padding:18px}.editor pre{font-size:12px;padding:10px}.stats{gap:9px}.stat{padding:14px 7px}.stat strong{font-size:16px}.stat span{font-size:10px}.courses,.paths{grid-template-columns:1fr}.cover{height:135px}.body p{min-height:0}.heading h2{font-size:25px}.cta{padding:23px}.actions{gap:6px}.actions .btn{font-size:11px;padding:8px 9px}}
+
+#welcomeSplash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--dark);color:inherit;animation:splashFade .55s ease 1.55s forwards}
+.splash-mark{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#d6b878,#a77c2d);color:#fff;font-size:42px;font-weight:900;box-shadow:0 15px 45px #a77c2d35;animation:markPop .7s cubic-bezier(.2,.8,.2,1) both}
+.splash-title{font-size:clamp(27px,6vw,39px);font-weight:900;margin-top:22px;animation:riseIn .7s .15s both}
+.splash-title span,.gate-logo span{color:#b58a36}
+.splash-sub{color:var(--muted);font-size:14px;margin-top:7px;animation:riseIn .7s .3s both}
+.splash-loader{width:120px;height:3px;background:#b58a3628;border-radius:8px;overflow:hidden;margin-top:32px}
+.splash-loader i{display:block;width:40%;height:100%;background:#b58a36;border-radius:8px;animation:loadLine 1.3s ease-in-out infinite}
+#authGate{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 10%,#b58a3619,transparent 55%),var(--dark);color:inherit}
+#authGate.show{display:flex;animation:gateIn .5s ease both}
+.gate-card{width:min(440px,100%);text-align:center;padding:clamp(26px,6vw,44px);border:1px solid var(--line);border-radius:27px;background:var(--panel);box-shadow:0 25px 80px #0002}
+.gate-logo{font-size:32px;font-weight:900;letter-spacing:-1px}
+.gate-chip{display:inline-block;margin-top:20px;padding:6px 13px;border-radius:30px;background:#b58a3618;color:#b58a36;font-size:12px;font-weight:800}
+.gate-card h1{font-size:29px;margin:13px 0 7px;font-weight:900}
+.gate-card p{color:var(--muted);font-size:14px;line-height:2;margin:0 0 24px}
+.gate-primary,.gate-secondary{width:100%;padding:13px 18px;border-radius:13px;font:inherit;font-weight:800;cursor:pointer;transition:.2s}
+.gate-primary{background:#b58a36;color:#fff}
+.gate-secondary{margin-top:11px;background:transparent;border:1px solid #b58a3666;color:inherit}
+.gate-primary:hover,.gate-secondary:hover{transform:translateY(-2px)}
+.gate-theme{margin-top:18px;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+@keyframes markPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes loadLine{from{transform:translateX(-120%)}to{transform:translateX(300%)}}
+@keyframes splashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes gateIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#welcomeSplash,.splash-mark,.splash-title,.splash-sub,#authGate{animation:none!important}}
 </style>
 </head>
-<body>
+<body>\n
+<div id="welcomeSplash" aria-label="مرحباً بك في كودك">
+  <div class="splash-mark">K</div>
+  <div class="splash-title">مرحباً بك في <span>كودك</span></div>
+  <div class="splash-sub">رحلتك في عالم البرمجة تبدأ الآن</div>
+  <div class="splash-loader"><i></i></div>
+</div>
+<div id="authGate">
+  <div class="gate-card">
+    <div class="gate-logo">Code<span>K</span></div>
+    <div class="gate-chip">من هنا تبدأ الحكاية ✦</div>
+    <h1>أهلاً بيك في كودك</h1>
+    <p>اتعلم البرمجة، طوّر مهاراتك، وابدأ تبني أفكارك خطوة بخطوة.</p>
+    <button class="gate-primary" onclick="openModal('login')">تسجيل الدخول</button>
+    <button class="gate-secondary" onclick="openModal('signup')">إنشاء حساب جديد</button>
+    <button class="gate-theme" onclick="toggleTheme()">☀️ / 🌙 تغيير الوضع</button>
+  </div>
+</div>
+
 <header><div class="wrap nav"><a class="logo" href="#"><span>Code</span>K</a><nav class="links"><a href="#courses">الكورسات</a><a href="#paths">المسارات</a><a href="#about">عن كودك</a></nav><div class="actions"><button class="btn outline" id="themeToggle" type="button" onclick="toggleTheme()">☀️ نهاري</button><button class="btn outline" onclick="openModal('login')">تسجيل الدخول</button><button class="btn green" onclick="openModal('signup')">ابدأ مجانًا</button></div></div></header>
 <main class="wrap">
 <section class="hero" id="about"><div><div class="tag">✦ رحلتك في عالم البرمجة تبدأ هنا</div><h1>اتعلم البرمجة،<br><span>وابني مستقبلك</span></h1><p>منصة كودك بتساعدك تتعلم البرمجة خطوة بخطوة من خلال فيديوهات عملية، مسارات واضحة، وتطبيقات بإيدك. ابدأ من الصفر وخلّي فكرتك كود حقيقي.</p><div class="buttons"><a class="btn green" href="#courses">اكتشف الكورسات ←</a><button class="btn outline" onclick="openModal('signup')">إنشاء حساب طالب</button></div></div><div class="visual"><div class="editor"><div class="editor-head">● ● ● &nbsp; codek.html</div><pre><span class="b">&lt;html&gt;</span>
@@ -125,7 +169,7 @@ body[data-theme="dark"] .close{color:#f3f0e8}
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><h2 id="title">إنشاء حساب طالب</h2><p id="desc">ابدأ رحلتك في تعلم البرمجة.</p><form id="form"><div id="namewrap"><label for="name">الاسم</label><input id="name" autocomplete="name" placeholder="اسمك" required></div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required><button class="btn green" id="submit" type="submit">إرسال رابط الدخول</button></form><div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px"><span style="height:1px;background:var(--line);flex:1"></span>أو باستخدام<span style="height:1px;background:var(--line);flex:1"></span></div><button class="btn outline" id="googleBtn" type="button" style="width:100%;margin:0" onclick="googleSignIn()">🌐 المتابعة باستخدام Google</button><p style="text-align:center">مش محتاج كلمة مرور؛ افتح بريدك واضغط على رابط الدخول.</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';document.getElementById('themeToggle').textContent=light?'🌙 ليلي':'☀️ نهاري';document.getElementById('themeColor').content=light?'#f7f5ef':'#17191d';try{localStorage.setItem('codek-theme-v2',theme)}catch(e){}}
+function finishWelcome(){document.getElementById('welcomeSplash').style.display='none';document.getElementById('authGate').classList.add('show')}\nsetTimeout(finishWelcome,2150);\nfunction applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';document.getElementById('themeToggle').textContent=light?'🌙 ليلي':'☀️ نهاري';document.getElementById('themeColor').content=light?'#f7f5ef':'#17191d';try{localStorage.setItem('codek-theme-v2',theme)}catch(e){}}
 function toggleTheme(){applyTheme(document.body.dataset.theme==='light'?'dark':'light')}
 (function(){let saved='light';try{saved=localStorage.getItem('codek-theme-v2')||'light'}catch(e){}document.body.dataset.theme=saved;window.addEventListener('DOMContentLoaded',()=>applyTheme(saved));})();
 function openModal(mode){let signup=mode==='signup';document.getElementById('title').textContent=signup?'إنشاء حساب طالب':'تسجيل الدخول';document.getElementById('desc').textContent='اكتب بريدك الإلكتروني وسنرسل لك رابطًا آمنًا للدخول بدون كلمة مرور.';document.getElementById('submit').textContent='إرسال رابط الدخول';document.getElementById('namewrap').style.display=signup?'block':'none';document.getElementById('name').required=signup;document.getElementById('modalback').classList.add('show')}
@@ -151,7 +195,20 @@ const supabaseClient = window.supabase.createClient(
   'https://pfhinnbtsqjmkwceyrra.supabase.co',
   'sb_publishable_u-RKbPojWfKlrqF6O_h-Tg_R71VEcyK'
 );
-document.getElementById('form').addEventListener('submit', async e => {
+
+supabaseClient.auth.getSession().then(({data})=>{
+  if(data && data.session){
+    document.getElementById('welcomeSplash').style.display='none';
+    document.getElementById('authGate').classList.remove('show');
+  }
+});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  if(session){
+    document.getElementById('authGate').classList.remove('show');
+    document.getElementById('welcomeSplash').style.display='none';
+  }
+});
+\ndocument.getElementById('form').addEventListener('submit', async e => {
   e.preventDefault();
   const submit = document.getElementById('submit');
   const email = document.getElementById('email').value.trim();
