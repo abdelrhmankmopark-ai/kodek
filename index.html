@@ -128,7 +128,8 @@ body[data-theme="dark"] .close{color:#f3f0e8}
 @media(prefers-reduced-motion:reduce){#welcomeSplash,.splash-mark,.splash-title,.splash-sub,#authGate{animation:none!important}}
 </style>
 </head>
-<body>\n
+<body>
+
 <div id="welcomeSplash" aria-label="مرحباً بك في كودك">
   <div class="splash-mark">K</div>
   <div class="splash-title">مرحباً بك في <span>كودك</span></div>
@@ -169,7 +170,9 @@ body[data-theme="dark"] .close{color:#f3f0e8}
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><h2 id="title">إنشاء حساب طالب</h2><p id="desc">ابدأ رحلتك في تعلم البرمجة.</p><form id="form"><div id="namewrap"><label for="name">الاسم</label><input id="name" autocomplete="name" placeholder="اسمك" required></div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required><button class="btn green" id="submit" type="submit">إرسال رابط الدخول</button></form><div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px"><span style="height:1px;background:var(--line);flex:1"></span>أو باستخدام<span style="height:1px;background:var(--line);flex:1"></span></div><button class="btn outline" id="googleBtn" type="button" style="width:100%;margin:0" onclick="googleSignIn()">🌐 المتابعة باستخدام Google</button><p style="text-align:center">مش محتاج كلمة مرور؛ افتح بريدك واضغط على رابط الدخول.</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function finishWelcome(){document.getElementById('welcomeSplash').style.display='none';document.getElementById('authGate').classList.add('show')}\nsetTimeout(finishWelcome,2150);\nfunction applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';document.getElementById('themeToggle').textContent=light?'🌙 ليلي':'☀️ نهاري';document.getElementById('themeColor').content=light?'#f7f5ef':'#17191d';try{localStorage.setItem('codek-theme-v2',theme)}catch(e){}}
+function finishWelcome(){document.getElementById('welcomeSplash').style.display='none';document.getElementById('authGate').classList.add('show')}
+setTimeout(finishWelcome,2150);
+function applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';document.getElementById('themeToggle').textContent=light?'🌙 ليلي':'☀️ نهاري';document.getElementById('themeColor').content=light?'#f7f5ef':'#17191d';try{localStorage.setItem('codek-theme-v2',theme)}catch(e){}}
 function toggleTheme(){applyTheme(document.body.dataset.theme==='light'?'dark':'light')}
 (function(){let saved='light';try{saved=localStorage.getItem('codek-theme-v2')||'light'}catch(e){}document.body.dataset.theme=saved;window.addEventListener('DOMContentLoaded',()=>applyTheme(saved));})();
 function openModal(mode){let signup=mode==='signup';document.getElementById('title').textContent=signup?'إنشاء حساب طالب':'تسجيل الدخول';document.getElementById('desc').textContent='اكتب بريدك الإلكتروني وسنرسل لك رابطًا آمنًا للدخول بدون كلمة مرور.';document.getElementById('submit').textContent='إرسال رابط الدخول';document.getElementById('namewrap').style.display=signup?'block':'none';document.getElementById('name').required=signup;document.getElementById('modalback').classList.add('show')}
@@ -208,7 +211,8 @@ supabaseClient.auth.onAuthStateChange((_event,session)=>{
     document.getElementById('welcomeSplash').style.display='none';
   }
 });
-\ndocument.getElementById('form').addEventListener('submit', async e => {
+
+document.getElementById('form').addEventListener('submit', async e => {
   e.preventDefault();
   const submit = document.getElementById('submit');
   const email = document.getElementById('email').value.trim();
