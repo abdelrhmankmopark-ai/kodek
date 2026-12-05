@@ -20,6 +20,86 @@ section{padding:15px 0 55px}.heading{display:flex;justify-content:space-between;
 /* Gold identity and day/night themes */
 :root{color-scheme:dark}body{background:var(--dark);color:#fff;transition:background .25s,color .25s}.logo span,.links a:hover,.hero h1 span,.heading h2 span,.stat strong,.path h3{color:var(--gold)}header{background:color-mix(in srgb,var(--dark) 93%,transparent);border-bottom-color:#d6aa4630}.btn.green,.foot button{background:var(--gold);color:#211707}.tag{border-color:#e2b84b66;background:#e2b84b17;color:var(--gold)}.visual{background:linear-gradient(140deg,#382b12,#1d180e);border-color:#6b5428}.editor{background:#100e09;border-color:#5c4824}.g{color:#e2b84b}.b{color:#f4d98d}.y{color:#f0bd4a}.float{background:var(--gold);color:#211707}.stat,.path{background:var(--panel);border-color:var(--line)}.cover,.course:nth-child(2) .cover,.course:nth-child(3) .cover{background:linear-gradient(135deg,#d7a638,#594018)}.cta{background:linear-gradient(120deg,#9b7020,#2a2111);border:1px solid #e2b84b55}.modal{background:var(--panel);border-color:var(--line)}.modal input{background:var(--dark);border-color:var(--line);color:inherit}.outline{border-color:#b58b38;color:inherit}
 body[data-theme="light"]{color-scheme:light;--dark:#faf7ef;--panel:#fffdf8;--muted:#71664f;--line:#e8dcc0;background:var(--dark);color:#282113}body[data-theme="light"] header{background:#faf7efed;border-bottom:1px solid #e6d8b8}body[data-theme="light"] .links{color:#594a2c}body[data-theme="light"] .hero p,body[data-theme="light"] .heading p,body[data-theme="light"] .path p,body[data-theme="light"] .stat span{color:#71664f}body[data-theme="light"] .visual{background:linear-gradient(140deg,#fff7df,#f0e4c8);border-color:#e4d2a8}body[data-theme="light"] .editor{background:#211b10;border-color:#5c4824}body[data-theme="light"] .float{background:#fff;color:#392b10}body[data-theme="light"] .stat,body[data-theme="light"] .path{background:#fffdf8;border-color:#e8dcc0}body[data-theme="light"] .cta{background:linear-gradient(120deg,#e7c777,#f6edda);color:#30240e}body[data-theme="light"] .cta p{color:#594a2c}body[data-theme="light"] footer{border-color:#e8dcc0;color:#71664f}body[data-theme="light"] .modal{background:#fffdf8;color:#282113;border-color:#e8dcc0}body[data-theme="light"] .modal input{background:#fff;color:#282113;border-color:#dfd1b2}body[data-theme="light"] .close{color:#282113}body[data-theme="light"] .outline{color:#594316;border-color:#c7a24e}body[data-theme="light"] .btn.green{background:#c99a32;color:#211707}#themeToggle{white-space:nowrap}@media(max-width:520px){#themeToggle{font-size:11px;padding:8px}}
+
+/* Refined CodeK layout — soft champagne gold */
+:root{--gold:#b58a36;--gold-soft:#ead9b2;--ink:#29251d}
+body{font-family:Cairo,sans-serif;letter-spacing:0}
+.nav{height:76px}
+.logo{letter-spacing:-1px}
+.btn{border-radius:12px;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px)}
+.hero{padding:82px 0 58px;gap:54px}
+.hero h1{line-height:1.32;letter-spacing:-1.5px}
+.hero p{max-width:560px;line-height:2.15}
+.tag{border-radius:9px;padding:7px 13px}
+.visual{border-radius:28px;min-height:340px;padding:34px}
+.editor{border-radius:18px;box-shadow:0 18px 45px #28201322}
+.float{border-radius:10px;box-shadow:0 8px 22px #21170720}
+.stats{gap:18px;margin-bottom:66px}
+.stat{border-radius:17px;padding:20px}
+section{padding:10px 0 68px}
+.heading{margin-bottom:26px}
+.heading h2{font-size:30px}
+.courses{gap:22px}
+.course{border:1px solid #e9e1d1;border-radius:19px;box-shadow:0 8px 26px #3a2b1110}
+.course:hover{transform:translateY(-5px);box-shadow:0 15px 32px #3a2b1118}
+.cover{height:158px;letter-spacing:1px}
+.body{padding:20px}
+.body h3{margin-top:13px}
+.body p{min-height:48px}
+.foot button{padding:9px 15px;border-radius:10px}
+.paths{gap:20px}
+.path{border-radius:18px;padding:24px;transition:transform .2s}
+.path:hover{transform:translateY(-3px)}
+.path>div:first-child{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#b58a3618;font-size:22px}
+.cta{border-radius:22px;padding:36px 40px;margin-bottom:64px}
+footer{padding:30px 0}
+.modal{border-radius:22px;padding:28px}
+.modal input{border-radius:11px}
+body[data-theme="light"]{--dark:#f7f5ef;--panel:#fffefa;--muted:#766f61;--line:#e8e1d3;background:#f7f5ef;color:#302d26}
+body[data-theme="light"] header{background:#f7f5eff2;border-bottom:1px solid #e9e2d4}
+body[data-theme="light"] .links{color:#625b4e}
+body[data-theme="light"] .logo span,body[data-theme="light"] .hero h1 span,body[data-theme="light"] .heading h2 span,body[data-theme="light"] .stat strong,body[data-theme="light"] .path h3{color:#a77c2d}
+body[data-theme="light"] .hero p,body[data-theme="light"] .heading p,body[data-theme="light"] .path p,body[data-theme="light"] .stat span{color:#766f61}
+body[data-theme="light"] .btn.green,body[data-theme="light"] .foot button{background:#b58a36;color:#fff}
+body[data-theme="light"] .outline{color:#68552f;border-color:#d7c49b}
+body[data-theme="light"] .tag{background:#eee5d1;border-color:#e3d3ae;color:#8d692b}
+body[data-theme="light"] .visual{background:linear-gradient(145deg,#eee7d8,#e3d7bf);border-color:#e3d8c5}
+body[data-theme="light"] .editor{background:#282820;border-color:#4a493c}
+body[data-theme="light"] .float{background:#fffefa;color:#6b5124}
+body[data-theme="light"] .stat,body[data-theme="light"] .path{background:#fffefa;border-color:#e9e3d7}
+body[data-theme="light"] .course{background:#fffefa;color:#302d26;border-color:#e9e3d7}
+body[data-theme="light"] .meta,body[data-theme="light"] .foot,body[data-theme="light"] .body p{color:#817969}
+body[data-theme="light"] .cover,body[data-theme="light"] .course:nth-child(2) .cover,body[data-theme="light"] .course:nth-child(3) .cover{background:linear-gradient(135deg,#c9a45f,#8d713e)}
+body[data-theme="light"] .cta{background:linear-gradient(110deg,#e9dfc9,#f2ecdf);border:1px solid #e3d8c5;color:#393123}
+body[data-theme="light"] .cta p{color:#766f61}
+body[data-theme="light"] footer{border-color:#e8e1d3;color:#766f61}
+body[data-theme="light"] .modal{background:#fffefa;color:#302d26;border-color:#e8e1d3}
+body[data-theme="light"] .modal input{background:#faf8f2;color:#302d26;border-color:#e4dccb}
+body[data-theme="light"] .close{color:#302d26}
+body[data-theme="dark"]{--dark:#17191d;--panel:#22262c;--muted:#b6b4ad;--line:#3b3d40;background:#17191d;color:#f3f0e8}
+body[data-theme="dark"] header{background:#17191ded;border-bottom:1px solid #ffffff12}
+body[data-theme="dark"] .links{color:#dedbd2}
+body[data-theme="dark"] .logo span,body[data-theme="dark"] .hero h1 span,body[data-theme="dark"] .heading h2 span,body[data-theme="dark"] .stat strong,body[data-theme="dark"] .path h3{color:#d0ad68}
+body[data-theme="dark"] .hero p,body[data-theme="dark"] .heading p,body[data-theme="dark"] .path p,body[data-theme="dark"] .stat span{color:#b6b4ad}
+body[data-theme="dark"] .btn.green,body[data-theme="dark"] .foot button{background:#b58a36;color:#17130b}
+body[data-theme="dark"] .outline{color:#e4d3ae;border-color:#716044}
+body[data-theme="dark"] .tag{background:#b58a3618;border-color:#80683d;color:#d0ad68}
+body[data-theme="dark"] .visual{background:linear-gradient(145deg,#34302a,#24272b);border-color:#4a463e}
+body[data-theme="dark"] .editor{background:#111316;border-color:#45413a}
+body[data-theme="dark"] .float{background:#e9dfc9;color:#42351d}
+body[data-theme="dark"] .stat,body[data-theme="dark"] .path{background:#22262c;border-color:#3b3d40}
+body[data-theme="dark"] .course{background:#25282d;color:#f2efe7;border-color:#3c3f43}
+body[data-theme="dark"] .meta,body[data-theme="dark"] .foot,body[data-theme="dark"] .body p{color:#b6b4ad}
+body[data-theme="dark"] .cover,body[data-theme="dark"] .course:nth-child(2) .cover,body[data-theme="dark"] .course:nth-child(3) .cover{background:linear-gradient(135deg,#a78343,#51432d)}
+body[data-theme="dark"] .cta{background:linear-gradient(110deg,#393329,#292b2e);border:1px solid #5b503b;color:#f3f0e8}
+body[data-theme="dark"] .cta p{color:#c9c4b8}
+body[data-theme="dark"] footer{border-color:#3b3d40;color:#b6b4ad}
+body[data-theme="dark"] .modal{background:#22262c;color:#f3f0e8;border-color:#3b3d40}
+body[data-theme="dark"] .modal input{background:#17191d;color:#f3f0e8;border-color:#45484d}
+body[data-theme="dark"] .close{color:#f3f0e8}
+@media(max-width:760px){.hero{padding:52px 0 38px;gap:30px}.visual{min-height:285px}.stats{margin-bottom:48px}.courses,.paths{gap:14px}.cta{padding:28px}}
+@media(max-width:520px){.nav{height:66px}.hero{padding-top:38px}.hero h1{font-size:35px}.hero p{font-size:14px}.visual{min-height:245px;padding:18px}.editor pre{font-size:12px;padding:10px}.stats{gap:9px}.stat{padding:14px 7px}.stat strong{font-size:16px}.stat span{font-size:10px}.courses,.paths{grid-template-columns:1fr}.cover{height:135px}.body p{min-height:0}.heading h2{font-size:25px}.cta{padding:23px}.actions{gap:6px}.actions .btn{font-size:11px;padding:8px 9px}}
 </style>
 </head>
 <body>
@@ -45,9 +125,9 @@ body[data-theme="light"]{color-scheme:light;--dark:#faf7ef;--panel:#fffdf8;--mut
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><h2 id="title">إنشاء حساب طالب</h2><p id="desc">ابدأ رحلتك في تعلم البرمجة.</p><form id="form"><div id="namewrap"><label for="name">الاسم</label><input id="name" autocomplete="name" placeholder="اسمك" required></div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required><button class="btn green" id="submit" type="submit">إرسال رابط الدخول</button></form><div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px"><span style="height:1px;background:var(--line);flex:1"></span>أو باستخدام<span style="height:1px;background:var(--line);flex:1"></span></div><button class="btn outline" id="googleBtn" type="button" style="width:100%;margin:0" onclick="googleSignIn()">🌐 المتابعة باستخدام Google</button><p style="text-align:center">مش محتاج كلمة مرور؛ افتح بريدك واضغط على رابط الدخول.</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';document.getElementById('themeToggle').textContent=light?'🌙 ليلي':'☀️ نهاري';document.getElementById('themeColor').content=light?'#faf7ef':'#17130b';try{localStorage.setItem('codek-theme',theme)}catch(e){}}
+function applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';document.getElementById('themeToggle').textContent=light?'🌙 ليلي':'☀️ نهاري';document.getElementById('themeColor').content=light?'#f7f5ef':'#17191d';try{localStorage.setItem('codek-theme-v2',theme)}catch(e){}}
 function toggleTheme(){applyTheme(document.body.dataset.theme==='light'?'dark':'light')}
-(function(){let saved='dark';try{saved=localStorage.getItem('codek-theme')||'dark'}catch(e){}document.body.dataset.theme=saved;window.addEventListener('DOMContentLoaded',()=>applyTheme(saved));})();
+(function(){let saved='light';try{saved=localStorage.getItem('codek-theme-v2')||'light'}catch(e){}document.body.dataset.theme=saved;window.addEventListener('DOMContentLoaded',()=>applyTheme(saved));})();
 function openModal(mode){let signup=mode==='signup';document.getElementById('title').textContent=signup?'إنشاء حساب طالب':'تسجيل الدخول';document.getElementById('desc').textContent='اكتب بريدك الإلكتروني وسنرسل لك رابطًا آمنًا للدخول بدون كلمة مرور.';document.getElementById('submit').textContent='إرسال رابط الدخول';document.getElementById('namewrap').style.display=signup?'block':'none';document.getElementById('name').required=signup;document.getElementById('modalback').classList.add('show')}
 function closeModal(){document.getElementById('modalback').classList.remove('show')}
 function courseNotice(name){alert('كورس '+name+' لسه في مرحلة التجهيز. قريبًا هتلاقوا فيديوهاتكم على كودك!')}
