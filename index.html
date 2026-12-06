@@ -1,269 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17130b" id="themeColor">
-<title>كودك | CodeK — تعلم البرمجة</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3ed">
+<title>CodeK | كودك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--dark:#17130b;--panel:#211b10;--blue:#c99a32;--green:#e2b84b;--white:#fff;--muted:#c7bda7;--line:#51401f;--gold:#e2b84b}
-*{box-sizing:border-box}body{margin:0;background:var(--dark);color:#f8fafc;font-family:Cairo,sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer;border:0}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:5;background:#0b1220ed;border-bottom:1px solid #ffffff12;backdrop-filter:blur(12px)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-size:28px;font-weight:900}.logo span{color:var(--green)}.links{display:flex;gap:24px;color:#dbe4f2;font-size:14px}.links a:hover{color:var(--green)}.actions{display:flex;gap:9px}.btn{padding:10px 16px;border-radius:11px;font-weight:800}.blue{background:var(--blue);color:white}.green{background:var(--green);color:#052e16}.outline{background:transparent;border:1px solid #34445e;color:white}
-.hero{padding:70px 0 45px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.tag{display:inline-block;border:1px solid #22c55e55;background:#22c55e12;color:var(--green);border-radius:30px;padding:6px 13px;font-size:13px;font-weight:700}.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.4;margin:17px 0;font-weight:900}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);font-size:16px;line-height:2}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.visual{min-height:320px;background:linear-gradient(140deg,#142644,#0d1728);border:1px solid var(--line);border-radius:25px;display:grid;place-items:center;position:relative;padding:25px}.editor{width:100%;border:1px solid #293b55;border-radius:16px;background:#080e19;direction:ltr;text-align:left;font:14px/2 monospace;color:#a8b8ce;overflow:hidden;box-shadow:0 25px 60px #0005}.editor-head{padding:10px 15px;border-bottom:1px solid #1c2a3e;color:#64748b}.editor pre{padding:12px 20px;margin:0;white-space:pre-wrap}.g{color:#22c55e}.b{color:#60a5fa}.y{color:#facc15}.float{position:absolute;bottom:18px;right:15px;background:white;color:#0b1220;border-radius:12px;padding:9px 13px;font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:0 0 50px}.stat{background:var(--panel);border:1px solid #ffffff10;border-radius:15px;text-align:center;padding:17px}.stat strong{display:block;color:var(--green);font-size:22px}.stat span{font-size:12px;color:var(--muted)}
-section{padding:15px 0 55px}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.heading h2{font-size:29px;margin:0;font-weight:900}.heading h2 span{color:var(--green)}.heading p{color:var(--muted);margin:6px 0 0;font-size:14px}
-.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.course{background:#fff;color:#111827;border-radius:17px;overflow:hidden;transition:.2s}.course:hover{transform:translateY(-4px)}.cover{height:145px;display:grid;place-items:center;font-size:45px;font-weight:900;color:white;background:linear-gradient(135deg,#1261e8,#0b1220);position:relative}.course:nth-child(2) .cover{background:linear-gradient(135deg,#16a34a,#0b1220)}.course:nth-child(3) .cover{background:linear-gradient(135deg,#7c3aed,#0b1220)}.cover small{position:absolute;top:12px;right:12px;background:#ffffff25;border-radius:20px;padding:4px 9px;font-size:11px}.body{padding:17px}.meta{display:flex;justify-content:space-between;color:#64748b;font-size:11px}.body h3{font-size:19px;margin:10px 0 5px;font-weight:900}.body p{color:#64748b;font-size:13px;line-height:1.8;margin:0 0 14px}.foot{display:flex;justify-content:space-between;align-items:center;color:#64748b;font-size:12px}.foot button{background:var(--blue);color:white;padding:8px 12px;border-radius:9px;font-weight:800}
-.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.path{background:var(--panel);border:1px solid #ffffff12;border-radius:16px;padding:20px}.path h3{color:var(--green);margin:8px 0}.path p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}.cta{background:linear-gradient(120deg,#1261e8,#0d1b33);border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 55px}.cta h2{margin:0;font-size:25px}.cta p{color:#dbeafe;margin:7px 0 0}footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:12px}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.modalback{display:none;position:fixed;inset:0;background:#000b;z-index:1100;place-items:center;padding:15px}.modalback.show{display:grid}.modal{background:var(--panel);border:1px solid #34445e;border-radius:18px;padding:24px;width:min(420px,100%)}.modal h2{color:var(--green);margin:0}.modal p{color:var(--muted);font-size:13px}.close{float:left;background:none;color:white;font-size:24px}.modal label{display:block;font-size:13px;margin:12px 0 5px}.modal input{width:100%;padding:11px;border-radius:9px;background:var(--dark);border:1px solid #34445e;color:white;font:inherit}.modal .btn{width:100%;margin-top:15px}
-@media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:45px}.courses,.paths{grid-template-columns:1fr 1fr}.visual{min-height:260px}.cta{display:block}.cta button{margin-top:18px}}
-@media(max-width:520px){.nav{height:65px}.logo{font-size:24px}.actions .btn{padding:8px 10px;font-size:12px}.hero h1{font-size:36px}.courses,.paths{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px 4px}.stat strong{font-size:18px}.stat span{font-size:10px}.heading{display:block}.heading .btn{display:inline-block;margin-top:12px}.cta{padding:23px}}
-
-/* Gold identity and day/night themes */
-:root{color-scheme:dark}body{background:var(--dark);color:#fff;transition:background .25s,color .25s}.logo span,.links a:hover,.hero h1 span,.heading h2 span,.stat strong,.path h3{color:var(--gold)}header{background:color-mix(in srgb,var(--dark) 93%,transparent);border-bottom-color:#d6aa4630}.btn.green,.foot button{background:var(--gold);color:#211707}.tag{border-color:#e2b84b66;background:#e2b84b17;color:var(--gold)}.visual{background:linear-gradient(140deg,#382b12,#1d180e);border-color:#6b5428}.editor{background:#100e09;border-color:#5c4824}.g{color:#e2b84b}.b{color:#f4d98d}.y{color:#f0bd4a}.float{background:var(--gold);color:#211707}.stat,.path{background:var(--panel);border-color:var(--line)}.cover,.course:nth-child(2) .cover,.course:nth-child(3) .cover{background:linear-gradient(135deg,#d7a638,#594018)}.cta{background:linear-gradient(120deg,#9b7020,#2a2111);border:1px solid #e2b84b55}.modal{background:var(--panel);border-color:var(--line)}.modal input{background:var(--dark);border-color:var(--line);color:inherit}.outline{border-color:#b58b38;color:inherit}
-body[data-theme="light"]{color-scheme:light;--dark:#faf7ef;--panel:#fffdf8;--muted:#71664f;--line:#e8dcc0;background:var(--dark);color:#282113}body[data-theme="light"] header{background:#faf7efed;border-bottom:1px solid #e6d8b8}body[data-theme="light"] .links{color:#594a2c}body[data-theme="light"] .hero p,body[data-theme="light"] .heading p,body[data-theme="light"] .path p,body[data-theme="light"] .stat span{color:#71664f}body[data-theme="light"] .visual{background:linear-gradient(140deg,#fff7df,#f0e4c8);border-color:#e4d2a8}body[data-theme="light"] .editor{background:#211b10;border-color:#5c4824}body[data-theme="light"] .float{background:#fff;color:#392b10}body[data-theme="light"] .stat,body[data-theme="light"] .path{background:#fffdf8;border-color:#e8dcc0}body[data-theme="light"] .cta{background:linear-gradient(120deg,#e7c777,#f6edda);color:#30240e}body[data-theme="light"] .cta p{color:#594a2c}body[data-theme="light"] footer{border-color:#e8dcc0;color:#71664f}body[data-theme="light"] .modal{background:#fffdf8;color:#282113;border-color:#e8dcc0}body[data-theme="light"] .modal input{background:#fff;color:#282113;border-color:#dfd1b2}body[data-theme="light"] .close{color:#282113}body[data-theme="light"] .outline{color:#594316;border-color:#c7a24e}body[data-theme="light"] .btn.green{background:#c99a32;color:#211707}#themeToggle{white-space:nowrap}@media(max-width:520px){#themeToggle{font-size:11px;padding:8px}}
-
-/* Refined CodeK layout — soft champagne gold */
-:root{--gold:#b58a36;--gold-soft:#ead9b2;--ink:#29251d}
-body{font-family:Cairo,sans-serif;letter-spacing:0}
-.nav{height:76px}
-.logo{letter-spacing:-1px}
-.btn{border-radius:12px;transition:transform .18s,background .18s,box-shadow .18s}
-.btn:hover{transform:translateY(-1px)}
-.hero{padding:82px 0 58px;gap:54px}
-.hero h1{line-height:1.32;letter-spacing:-1.5px}
-.hero p{max-width:560px;line-height:2.15}
-.tag{border-radius:9px;padding:7px 13px}
-.visual{border-radius:28px;min-height:340px;padding:34px}
-.editor{border-radius:18px;box-shadow:0 18px 45px #28201322}
-.float{border-radius:10px;box-shadow:0 8px 22px #21170720}
-.stats{gap:18px;margin-bottom:66px}
-.stat{border-radius:17px;padding:20px}
-section{padding:10px 0 68px}
-.heading{margin-bottom:26px}
-.heading h2{font-size:30px}
-.courses{gap:22px}
-.course{border:1px solid #e9e1d1;border-radius:19px;box-shadow:0 8px 26px #3a2b1110}
-.course:hover{transform:translateY(-5px);box-shadow:0 15px 32px #3a2b1118}
-.cover{height:158px;letter-spacing:1px}
-.body{padding:20px}
-.body h3{margin-top:13px}
-.body p{min-height:48px}
-.foot button{padding:9px 15px;border-radius:10px}
-.paths{gap:20px}
-.path{border-radius:18px;padding:24px;transition:transform .2s}
-.path:hover{transform:translateY(-3px)}
-.path>div:first-child{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#b58a3618;font-size:22px}
-.cta{border-radius:22px;padding:36px 40px;margin-bottom:64px}
-footer{padding:30px 0}
-.modal{border-radius:22px;padding:28px}
-.modal input{border-radius:11px}
-body[data-theme="light"]{--dark:#f7f5ef;--panel:#fffefa;--muted:#766f61;--line:#e8e1d3;background:#f7f5ef;color:#302d26}
-body[data-theme="light"] header{background:#f7f5eff2;border-bottom:1px solid #e9e2d4}
-body[data-theme="light"] .links{color:#625b4e}
-body[data-theme="light"] .logo span,body[data-theme="light"] .hero h1 span,body[data-theme="light"] .heading h2 span,body[data-theme="light"] .stat strong,body[data-theme="light"] .path h3{color:#a77c2d}
-body[data-theme="light"] .hero p,body[data-theme="light"] .heading p,body[data-theme="light"] .path p,body[data-theme="light"] .stat span{color:#766f61}
-body[data-theme="light"] .btn.green,body[data-theme="light"] .foot button{background:#b58a36;color:#fff}
-body[data-theme="light"] .outline{color:#68552f;border-color:#d7c49b}
-body[data-theme="light"] .tag{background:#eee5d1;border-color:#e3d3ae;color:#8d692b}
-body[data-theme="light"] .visual{background:linear-gradient(145deg,#eee7d8,#e3d7bf);border-color:#e3d8c5}
-body[data-theme="light"] .editor{background:#282820;border-color:#4a493c}
-body[data-theme="light"] .float{background:#fffefa;color:#6b5124}
-body[data-theme="light"] .stat,body[data-theme="light"] .path{background:#fffefa;border-color:#e9e3d7}
-body[data-theme="light"] .course{background:#fffefa;color:#302d26;border-color:#e9e3d7}
-body[data-theme="light"] .meta,body[data-theme="light"] .foot,body[data-theme="light"] .body p{color:#817969}
-body[data-theme="light"] .cover,body[data-theme="light"] .course:nth-child(2) .cover,body[data-theme="light"] .course:nth-child(3) .cover{background:linear-gradient(135deg,#c9a45f,#8d713e)}
-body[data-theme="light"] .cta{background:linear-gradient(110deg,#e9dfc9,#f2ecdf);border:1px solid #e3d8c5;color:#393123}
-body[data-theme="light"] .cta p{color:#766f61}
-body[data-theme="light"] footer{border-color:#e8e1d3;color:#766f61}
-body[data-theme="light"] .modal{background:#fffefa;color:#302d26;border-color:#e8e1d3}
-body[data-theme="light"] .modal input{background:#faf8f2;color:#302d26;border-color:#e4dccb}
-body[data-theme="light"] .close{color:#302d26}
-body[data-theme="dark"]{--dark:#17191d;--panel:#22262c;--muted:#b6b4ad;--line:#3b3d40;background:#17191d;color:#f3f0e8}
-body[data-theme="dark"] header{background:#17191ded;border-bottom:1px solid #ffffff12}
-body[data-theme="dark"] .links{color:#dedbd2}
-body[data-theme="dark"] .logo span,body[data-theme="dark"] .hero h1 span,body[data-theme="dark"] .heading h2 span,body[data-theme="dark"] .stat strong,body[data-theme="dark"] .path h3{color:#d0ad68}
-body[data-theme="dark"] .hero p,body[data-theme="dark"] .heading p,body[data-theme="dark"] .path p,body[data-theme="dark"] .stat span{color:#b6b4ad}
-body[data-theme="dark"] .btn.green,body[data-theme="dark"] .foot button{background:#b58a36;color:#17130b}
-body[data-theme="dark"] .outline{color:#e4d3ae;border-color:#716044}
-body[data-theme="dark"] .tag{background:#b58a3618;border-color:#80683d;color:#d0ad68}
-body[data-theme="dark"] .visual{background:linear-gradient(145deg,#34302a,#24272b);border-color:#4a463e}
-body[data-theme="dark"] .editor{background:#111316;border-color:#45413a}
-body[data-theme="dark"] .float{background:#e9dfc9;color:#42351d}
-body[data-theme="dark"] .stat,body[data-theme="dark"] .path{background:#22262c;border-color:#3b3d40}
-body[data-theme="dark"] .course{background:#25282d;color:#f2efe7;border-color:#3c3f43}
-body[data-theme="dark"] .meta,body[data-theme="dark"] .foot,body[data-theme="dark"] .body p{color:#b6b4ad}
-body[data-theme="dark"] .cover,body[data-theme="dark"] .course:nth-child(2) .cover,body[data-theme="dark"] .course:nth-child(3) .cover{background:linear-gradient(135deg,#a78343,#51432d)}
-body[data-theme="dark"] .cta{background:linear-gradient(110deg,#393329,#292b2e);border:1px solid #5b503b;color:#f3f0e8}
-body[data-theme="dark"] .cta p{color:#c9c4b8}
-body[data-theme="dark"] footer{border-color:#3b3d40;color:#b6b4ad}
-body[data-theme="dark"] .modal{background:#22262c;color:#f3f0e8;border-color:#3b3d40}
-body[data-theme="dark"] .modal input{background:#17191d;color:#f3f0e8;border-color:#45484d}
-body[data-theme="dark"] .close{color:#f3f0e8}
-@media(max-width:760px){.hero{padding:52px 0 38px;gap:30px}.visual{min-height:285px}.stats{margin-bottom:48px}.courses,.paths{gap:14px}.cta{padding:28px}}
-@media(max-width:520px){.nav{height:66px}.hero{padding-top:38px}.hero h1{font-size:35px}.hero p{font-size:14px}.visual{min-height:245px;padding:18px}.editor pre{font-size:12px;padding:10px}.stats{gap:9px}.stat{padding:14px 7px}.stat strong{font-size:16px}.stat span{font-size:10px}.courses,.paths{grid-template-columns:1fr}.cover{height:135px}.body p{min-height:0}.heading h2{font-size:25px}.cta{padding:23px}.actions{gap:6px}.actions .btn{font-size:11px;padding:8px 9px}}
-
-#welcomeSplash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--dark);color:inherit;animation:splashFade .55s ease 1.55s forwards}
-.splash-mark{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#d6b878,#a77c2d);color:#fff;font-size:42px;font-weight:900;box-shadow:0 15px 45px #a77c2d35;animation:markPop .7s cubic-bezier(.2,.8,.2,1) both}
-.splash-title{font-size:clamp(27px,6vw,39px);font-weight:900;margin-top:22px;animation:riseIn .7s .15s both}
-.splash-title span,.gate-logo span{color:#b58a36}
-.splash-sub{color:var(--muted);font-size:14px;margin-top:7px;animation:riseIn .7s .3s both}
-.splash-loader{width:120px;height:3px;background:#b58a3628;border-radius:8px;overflow:hidden;margin-top:32px}
-.splash-loader i{display:block;width:40%;height:100%;background:#b58a36;border-radius:8px;animation:loadLine 1.3s ease-in-out infinite}
-#authGate{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 10%,#b58a3619,transparent 55%),var(--dark);color:inherit}
-#authGate.show{display:flex;animation:gateIn .5s ease both}
-.gate-card{width:min(440px,100%);text-align:center;padding:clamp(26px,6vw,44px);border:1px solid var(--line);border-radius:27px;background:var(--panel);box-shadow:0 25px 80px #0002}
-.gate-logo{font-size:32px;font-weight:900;letter-spacing:-1px}
-.gate-chip{display:inline-block;margin-top:20px;padding:6px 13px;border-radius:30px;background:#b58a3618;color:#b58a36;font-size:12px;font-weight:800}
-.gate-card h1{font-size:29px;margin:13px 0 7px;font-weight:900}
-.gate-card p{color:var(--muted);font-size:14px;line-height:2;margin:0 0 24px}
-.gate-primary,.gate-secondary{width:100%;padding:13px 18px;border-radius:13px;font:inherit;font-weight:800;cursor:pointer;transition:.2s}
-.gate-primary{background:#b58a36;color:#fff}
-.gate-secondary{margin-top:11px;background:transparent;border:1px solid #b58a3666;color:inherit}
-.gate-primary:hover,.gate-secondary:hover{transform:translateY(-2px)}
-.gate-theme{margin-top:18px;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
-@keyframes markPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes loadLine{from{transform:translateX(-120%)}to{transform:translateX(300%)}}
-@keyframes splashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
-@keyframes gateIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){#welcomeSplash,.splash-mark,.splash-title,.splash-sub,#authGate{animation:none!important}}
+:root{--accent:#8b5cf6;--accent2:#6d42d8;--bg:#f6f3ed;--surface:#fff;--text:#252235;--muted:#777486;--line:#e9e5ef;--soft:#f0ebff;--shadow:0 14px 45px #29204412}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,sans-serif;transition:.25s}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+body[data-theme="dark"]{--bg:#15151c;--surface:#22222d;--text:#f4f1fb;--muted:#aaa6b8;--line:#393744;--soft:#302843;--shadow:0 14px 45px #0003}
+body[data-theme="blue"]{--accent:#2785df;--accent2:#1768b8;--soft:#e7f2ff}
+body[data-theme="green"]{--accent:#159b75;--accent2:#087957;--soft:#e4f7f0}
+body[data-theme="rose"]{--accent:#df668c;--accent2:#bd416c;--soft:#ffedf3}
+body[data-theme="gold"]{--accent:#b58a36;--accent2:#91691f;--soft:#f8f0dc}
+header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:27px;font-weight:900}.brand b{color:var(--accent)}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--accent)}.navright{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800}.primary{background:var(--accent);color:white}.secondary{background:var(--soft);color:var(--accent)}.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+main{min-height:70vh}.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{display:inline-block;padding:6px 12px;border-radius:30px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:800}.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.4;margin:15px 0}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);line-height:2;font-size:15px;max-width:620px}.heroart{border-radius:25px;background:linear-gradient(140deg,var(--soft),var(--surface));border:1px solid var(--line);padding:25px;min-height:235px;display:grid;place-items:center}.codebox{width:100%;direction:ltr;text-align:left;background:#1d1b29;color:#e9e4f5;border-radius:16px;padding:22px;font:14px/2 monospace;box-shadow:var(--shadow)}.codebox .pink{color:#f5a4c6}.codebox .yellow{color:#f4d27d}.codebox .green{color:#8fe0b4}
+section{padding:26px 0 38px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.sectionhead h2{margin:0;font-size:25px}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}.searchwrap{margin:10px 0 28px;position:relative}.searchwrap input{width:100%;padding:15px 48px 15px 16px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--text);outline:none}.searchwrap input:focus{border-color:var(--accent)}.searchicon{position:absolute;right:17px;top:12px;font-size:20px;color:var(--muted)}
+.introgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.infocard{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.infocard .symbol{font-size:25px}.infocard h3{margin:8px 0 5px;font-size:17px}.infocard p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.coursegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.course{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}.course:hover{transform:translateY(-4px)}.coursebanner{height:125px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-size:34px;font-weight:900}.coursecontent{padding:17px}.coursecontent h3{margin:0 0 6px}.coursecontent p{color:var(--muted);font-size:13px;line-height:1.8;min-height:46px}.coursemeta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}.coursemeta button{font-size:12px}
+#coursePage{display:none;padding:28px 0 60px}.backbtn{margin-bottom:18px}.videogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.videocard{background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden}.videocard iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}.videocard h3{font-size:14px;padding:0 14px}.emptyvideos{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);background:var(--surface)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+#splash{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;animation:fadeout .55s 1.65s forwards}.splashlogo{width:76px;height:76px;border-radius:25px;background:var(--accent);color:white;display:grid;place-items:center;font-size:43px;font-weight:900;animation:pop .7s both;box-shadow:0 15px 40px color-mix(in srgb,var(--accent) 30%,transparent)}.splashtext{font-size:clamp(26px,6vw,38px);font-weight:900;margin-top:20px;animation:up .7s .12s both}.splashtext span{color:var(--accent)}.splashsub{color:var(--muted);font-size:13px;margin-top:5px;animation:up .7s .22s both}.loader{width:115px;height:3px;background:var(--line);border-radius:5px;margin-top:28px;overflow:hidden}.loader i{display:block;width:45%;height:100%;background:var(--accent);animation:load 1.2s infinite}
+#authGate{display:none;position:fixed;inset:0;z-index:900;background:var(--bg);align-items:center;justify-content:center;padding:18px}#authGate.show{display:flex;animation:up .4s both}.authcard{width:min(420px,100%);padding:30px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);text-align:center}.authcard h1{font-size:25px;margin:13px 0 5px}.authcard>p{color:var(--muted);font-size:13px;margin:0 0 20px}.authfield{text-align:right;margin:12px 0}.authfield label{display:block;font-size:12px;margin-bottom:5px}.authfield input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text)}.authcard .btn{width:100%;margin-top:10px}.switchline{font-size:12px;color:var(--muted);margin-top:16px}.switchline button{border:0;background:none;color:var(--accent);font-weight:800}.orline{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin:16px 0}.orline:before,.orline:after{content:"";height:1px;background:var(--line);flex:1}.google{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.themebox{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.swatch{width:25px;height:25px;border:3px solid var(--surface);outline:1px solid var(--line);border-radius:50%;padding:0}.swatch.active{outline:2px solid var(--text)}.settings{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-10deg)}to{opacity:1;transform:scale(1)}}@keyframes up{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeout{to{opacity:0;visibility:hidden;pointer-events:none}}@keyframes load{from{transform:translateX(-130%)}to{transform:translateX(280%)}}
+@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:40px}.introgrid{grid-template-columns:repeat(2,1fr)}.coursegrid{grid-template-columns:1fr 1fr}.nav{height:64px}.videogrid{grid-template-columns:1fr}}
+@media(max-width:520px){.hero h1{font-size:34px}.heroart{min-height:190px;padding:15px}.codebox{font-size:12px;padding:15px}.coursegrid{grid-template-columns:1fr}.sectionhead h2{font-size:21px}.navright .btn{padding:8px 10px;font-size:11px}.introgrid{gap:9px}.infocard{padding:13px}.infocard h3{font-size:15px}}
 </style>
 </head>
-<body>
-
-<div id="welcomeSplash" aria-label="مرحباً بك في كودك">
-  <div class="splash-mark">K</div>
-  <div class="splash-title">مرحباً بك في <span>كودك</span></div>
-  <div class="splash-sub">رحلتك في عالم البرمجة تبدأ الآن</div>
-  <div class="splash-loader"><i></i></div>
-</div>
-<div id="authGate">
-  <div class="gate-card">
-    <div class="gate-logo">Code<span>K</span></div>
-    <div class="gate-chip">من هنا تبدأ الحكاية ✦</div>
-    <h1>أهلاً بيك في كودك</h1>
-    <p>اتعلم البرمجة، طوّر مهاراتك، وابدأ تبني أفكارك خطوة بخطوة.</p>
-    <button class="gate-primary" onclick="openModal('login')">تسجيل الدخول</button>
-    <button class="gate-secondary" onclick="openModal('signup')">إنشاء حساب جديد</button>
-    <button class="gate-theme" onclick="toggleTheme()">☀️ / 🌙 تغيير الوضع</button>
-  </div>
-</div>
-
-<header><div class="wrap nav"><a class="logo" href="#"><span>Code</span>K</a><nav class="links"><a href="#courses">الكورسات</a><a href="#paths">المسارات</a><a href="#about">عن كودك</a></nav><div class="actions"><button class="btn outline" id="themeToggle" type="button" onclick="toggleTheme()">☀️ نهاري</button><button class="btn outline" onclick="openModal('login')">تسجيل الدخول</button><button class="btn green" onclick="openModal('signup')">ابدأ مجانًا</button></div></div></header>
-<main class="wrap">
-<section class="hero" id="about"><div><div class="tag">✦ رحلتك في عالم البرمجة تبدأ هنا</div><h1>اتعلم البرمجة،<br><span>وابني مستقبلك</span></h1><p>منصة كودك بتساعدك تتعلم البرمجة خطوة بخطوة من خلال فيديوهات عملية، مسارات واضحة، وتطبيقات بإيدك. ابدأ من الصفر وخلّي فكرتك كود حقيقي.</p><div class="buttons"><a class="btn green" href="#courses">اكتشف الكورسات ←</a><button class="btn outline" onclick="openModal('signup')">إنشاء حساب طالب</button></div></div><div class="visual"><div class="editor"><div class="editor-head">● ● ● &nbsp; codek.html</div><pre><span class="b">&lt;html&gt;</span>
-  <span class="b">&lt;h1&gt;</span><span class="g">Hello, Coder!</span><span class="b">&lt;/h1&gt;</span>
-  <span class="y">const</span> dream = <span class="g">"Your future"</span>;
-  <span class="y">function</span> <span class="b">buildIt</span>() {
-    learn();
-    create();
-  }
-<span class="b">&lt;/html&gt;</span></pre></div><div class="float">💻 كودك — اتعلم وطبّق</div></div></section>
-<div class="stats"><div class="stat"><strong>من الصفر</strong><span>شرح مناسب للمبتدئين</span></div><div class="stat"><strong>فيديو + تطبيق</strong><span>اتعلم بالممارسة</span></div><div class="stat"><strong>خطوة بخطوة</strong><span>مسارات مرتبة</span></div></div>
-<section id="courses"><div class="heading"><div><h2>ابدأ <span>كورسك الأول</span></h2><p>اختار المجال اللي نفسك تتعلمه.</p></div><a class="btn outline" href="#paths">كل المسارات</a></div><div class="courses">
-<article class="course"><div class="cover">HTML <small>مبتدئ</small></div><div class="body"><div class="meta"><span>🎬 كورس فيديو</span><span>📘 أساسيات الويب</span></div><h3>تعلم HTML من الصفر</h3><p>افهم بناء صفحات الويب واكتب أول صفحة ليك خطوة بخطوة.</p><div class="foot"><span>قريبًا</span><button onclick="courseNotice('HTML من الصفر')">ابدأ التعلم</button></div></div></article>
-<article class="course"><div class="cover">CSS <small>مبتدئ</small></div><div class="body"><div class="meta"><span>🎬 كورس فيديو</span><span>🎨 تصميم الويب</span></div><h3>أساسيات CSS</h3><p>حوّل صفحاتك لتصميمات جذابة بالألوان والتنسيقات.</p><div class="foot"><span>قريبًا</span><button onclick="courseNotice('CSS')">ابدأ التعلم</button></div></div></article>
-<article class="course"><div class="cover">JS <small>مبتدئ</small></div><div class="body"><div class="meta"><span>🎬 كورس فيديو</span><span>⚡ تفاعل الويب</span></div><h3>JavaScript للمبتدئين</h3><p>أضف التفاعل للمواقع واتعلم أساسيات البرمجة.</p><div class="foot"><span>قريبًا</span><button onclick="courseNotice('JavaScript')">ابدأ التعلم</button></div></div></article>
+<body data-theme="violet">
+<div id="splash"><div class="splashlogo">K</div><div class="splashtext">مرحبًا بك في <span>CodeK</span></div><div class="splashsub">ابدأ رحلتك في عالم البرمجة</div><div class="loader"><i></i></div></div>
+<div id="authGate"><div class="authcard"><div class="brand">Code<b>K</b></div><h1 id="authTitle">أهلاً بيك في كودك</h1><p id="authDesc">سجّل دخولك أو أنشئ حساب وابدأ تتعلم البرمجة.</p>
+<form id="authForm"><div class="authfield" id="nameField" style="display:none"><label for="fullName">الاسم</label><input id="fullName" autocomplete="name" placeholder="اكتب اسمك"></div><div class="authfield"><label for="email">البريد الإلكتروني</label><input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></div><button class="btn primary" id="emailBtn">إرسال رابط الدخول</button></form>
+<div class="orline">أو</div><button class="btn google" id="googleBtn" type="button">🌐 المتابعة باستخدام Google</button><div class="switchline"><span id="switchText">معندكش حساب؟</span> <button id="switchMode" type="button">إنشاء حساب</button></div></div></div>
+<header><div class="wrap nav"><a class="brand" href="#" onclick="showHome();return false">Code<b>K</b></a><nav class="navlinks"><a href="#about">عن البرمجة</a><a href="#courses">الكورسات</a></nav><div class="navright"><button class="btn ghost" id="logoutBtn" style="display:none" onclick="logout()">خروج</button></div></div></header>
+<main class="wrap" id="homePage">
+<div class="hero"><div><span class="eyebrow">✦ اتعلم على راحتك</span><h1>ابدأ من الصفر،<br><span>وابني مستقبلك بالكود</span></h1><p>في CodeK هتتعلم البرمجة بطريقة بسيطة ومنظمة. اختار الكورس المناسب ليك، واتعلم خطوة بخطوة من خلال الفيديوهات.</p></div><div class="heroart"><div class="codebox"><div><span class="pink">&lt;html&gt;</span></div><div>&nbsp;&nbsp;<span class="yellow">&lt;h1&gt;</span>Hello, Coder!<span class="yellow">&lt;/h1&gt;</span></div><div>&nbsp;&nbsp;<span class="green">Learn</span>(); &nbsp;<span class="green">Build</span>();</div><div><span class="pink">&lt;/html&gt;</span></div></div></div></div>
+<div class="searchwrap"><span class="searchicon">⌕</span><input id="courseSearch" type="search" placeholder="ابحث عن كورس HTML أو CSS أو JavaScript..."></div>
+<section id="about"><div class="sectionhead"><div><h2>اتعرف على عالم البرمجة</h2><p>أربع خطوات ومفاهيم هتبدأ بيهم رحلتك.</p></div></div><div class="introgrid">
+<article class="infocard"><div class="symbol">💡</div><h3>يعني إيه برمجة؟</h3><p>البرمجة هي إنك تكتب تعليمات للكمبيوتر علشان ينفذ مهام ويبني مواقع وتطبيقات وألعاب.</p></article>
+<article class="infocard"><div class="symbol">🧱</div><h3>HTML</h3><p>لغة بناء صفحات الويب؛ بنستخدمها علشان نحدد العناوين والنصوص والصور وأجزاء الصفحة.</p></article>
+<article class="infocard"><div class="symbol">🎨</div><h3>CSS</h3><p>بتتحكم في شكل الصفحة وألوانها ومسافاتها وتنسيقها علشان تبقى جميلة ومنظمة.</p></article>
+<article class="infocard"><div class="symbol">⚡</div><h3>JavaScript</h3><p>بتضيف التفاعل والحركة للموقع، زي الأزرار والقوائم والوظائف الذكية.</p></article>
 </div></section>
-<section id="paths"><div class="heading"><div><h2>مسارات <span>التعلم</span></h2><p>خطة منظمة توصلك من البداية لمستوى أقوى.</p></div></div><div class="paths"><div class="path"><div>🌐</div><h3>Front-End</h3><p>HTML، CSS، JavaScript وبعدها مكتبات الواجهات.</p></div><div class="path"><div>⚙️</div><h3>Back-End</h3><p>تعرف على السيرفرات، APIs، وقواعد البيانات.</p></div><div class="path"><div>🐍</div><h3>Python</h3><p>ابدأ لغة سهلة وممتعة وتعلم أساسيات حل المشكلات.</p></div></div></section>
-<div class="cta"><div><h2>جاهز تبدأ رحلتك؟ 🚀</h2><p>أنشئ حسابك وابدأ تتعلم البرمجة مع كودك.</p></div><button class="btn green" onclick="openModal('signup')">إنشاء حساب مجاني</button></div>
-</main><footer><div class="wrap footer"><span><strong style="color:#22c55e">CodeK</strong> — منصة تعليم البرمجة بالعربي</span><span>© 2026 كودك. مشروع تعليمي من صُنّاعه.</span></div></footer>
-<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><h2 id="title">إنشاء حساب طالب</h2><p id="desc">ابدأ رحلتك في تعلم البرمجة.</p><form id="form"><div id="namewrap"><label for="name">الاسم</label><input id="name" autocomplete="name" placeholder="اسمك" required></div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required><button class="btn green" id="submit" type="submit">إرسال رابط الدخول</button></form><div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px"><span style="height:1px;background:var(--line);flex:1"></span>أو باستخدام<span style="height:1px;background:var(--line);flex:1"></span></div><button class="btn outline" id="googleBtn" type="button" style="width:100%;margin:0" onclick="googleSignIn()">🌐 المتابعة باستخدام Google</button><p style="text-align:center">مش محتاج كلمة مرور؛ افتح بريدك واضغط على رابط الدخول.</p></div></div>
+<section id="courses"><div class="sectionhead"><div><h2>الكورسات</h2><p>اختار كورس وابدأ مشاهدة الدروس.</p></div></div><div class="coursegrid" id="courseGrid">
+<article class="course" data-search="html اتش تي ام ال اسامة الزيرو"><div class="coursebanner">HTML</div><div class="coursecontent"><h3>كورس HTML – أسامة الزيرو</h3><p>ابدأ تعلم أساسيات بناء صفحات الويب من الصفر.</p><div class="coursemeta"><span>مستوى مبتدئ</span><button class="btn primary" onclick="openCourse('html')">عرض الفيديوهات ←</button></div></div></article>
+<article class="course" data-search="css سي اس اس اسامة الزيرو"><div class="coursebanner">CSS</div><div class="coursecontent"><h3>كورس CSS – أسامة الزيرو</h3><p>تعلم تنسيق صفحات الويب والألوان والتصميم.</p><div class="coursemeta"><span>مستوى مبتدئ</span><button class="btn primary" onclick="openCourse('css')">عرض الفيديوهات ←</button></div></div></article>
+<article class="course" data-search="javascript js جافاسكريبت"><div class="coursebanner">JS</div><div class="coursecontent"><h3>كورس JavaScript</h3><p>هنتعلمه ونضيف فيديوهاته في المرحلة الجاية.</p><div class="coursemeta"><span>قريبًا</span><button class="btn secondary" onclick="alert('كورس JavaScript هنضيفه بعدين')">قريبًا</button></div></div></article>
+</div><p id="noResults" style="display:none;color:var(--muted);text-align:center">مفيش كورسات مطابقة لبحثك.</p></section>
+<section><div class="sectionhead"><div><h2>اختار اللون اللي تحبه</h2><p>التغيير هيتحفظ عندك حتى بعد ما تقفل الموقع.</p></div></div><div class="settings"><div class="themebox"><button class="swatch" style="background:#8b5cf6" aria-label="بنفسجي" onclick="setTheme('violet',this)"></button><button class="swatch" style="background:#2785df" aria-label="أزرق" onclick="setTheme('blue',this)"></button><button class="swatch" style="background:#159b75" aria-label="أخضر" onclick="setTheme('green',this)"></button><button class="swatch" style="background:#df668c" aria-label="وردي" onclick="setTheme('rose',this)"></button><button class="swatch" style="background:#b58a36" aria-label="ذهبي" onclick="setTheme('gold',this)"></button><button class="swatch" style="background:#252535" aria-label="داكن" onclick="setTheme('dark',this)"></button></div><span>ألوان CodeK</span></div></section>
+</main>
+<section class="wrap" id="coursePage"><button class="btn secondary backbtn" onclick="showHome()">← رجوع للكورسات</button><div class="sectionhead"><div><h2 id="courseTitle">فيديوهات الكورس</h2><p id="courseSubtitle">شاهد الدروس بالترتيب.</p></div></div><div class="videogrid" id="videoGrid"></div></section>
+<footer><div class="wrap">© 2026 CodeK — منصة تعلم البرمجة باللغة العربية</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let authReady = false;
-let currentSession = null;
-function updateAuthUI(){
-  const splash = document.getElementById('welcomeSplash');
-  const gate = document.getElementById('authGate');
-  if(splash) splash.style.display = 'none';
-  if(!authReady) return;
-  if(currentSession){
-    gate.classList.remove('show');
-    document.body.classList.remove('auth-required');
-  }else{
-    gate.classList.add('show');
-    document.body.classList.add('auth-required');
-  }
-}
-function finishWelcome(){
-  const splash = document.getElementById('welcomeSplash');
-  if(splash) splash.style.display='none';
-  if(authReady) updateAuthUI();
-}
-setTimeout(finishWelcome,2150);
-function applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';document.getElementById('themeToggle').textContent=light?'🌙 ليلي':'☀️ نهاري';document.getElementById('themeColor').content=light?'#f7f5ef':'#17191d';try{localStorage.setItem('codek-theme-v2',theme)}catch(e){}}
-function toggleTheme(){applyTheme(document.body.dataset.theme==='light'?'dark':'light')}
-(function(){let saved='light';try{saved=localStorage.getItem('codek-theme-v2')||'light'}catch(e){}document.body.dataset.theme=saved;window.addEventListener('DOMContentLoaded',()=>applyTheme(saved));})();
-function openModal(mode){let signup=mode==='signup';document.getElementById('title').textContent=signup?'إنشاء حساب طالب':'تسجيل الدخول';document.getElementById('desc').textContent='اكتب بريدك الإلكتروني وسنرسل لك رابطًا آمنًا للدخول بدون كلمة مرور.';document.getElementById('submit').textContent='إرسال رابط الدخول';document.getElementById('namewrap').style.display=signup?'block':'none';document.getElementById('name').required=signup;document.getElementById('modalback').classList.add('show')}
-function closeModal(){document.getElementById('modalback').classList.remove('show')}
-function courseNotice(name){alert('كورس '+name+' لسه في مرحلة التجهيز. قريبًا هتلاقوا فيديوهاتكم على كودك!')}
-async function googleSignIn(){
-  const btn = document.getElementById('googleBtn');
-  btn.disabled = true;
-  btn.textContent = 'جارٍ التحويل إلى Google...';
-  try {
-    const { error } = await supabaseClient.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.origin + window.location.pathname }
-    });
-    if (error) throw error;
-  } catch (error) {
-    alert('تعذر تسجيل الدخول بجوجل: ' + (error.message || 'حدث خطأ غير متوقع'));
-    btn.disabled = false;
-    btn.textContent = '🌐 المتابعة باستخدام Google';
-  }
-}
-const supabaseClient = window.supabase.createClient(
-  'https://pfhinnbtsqjmkwceyrra.supabase.co',
-  'sb_publishable_u-RKbPojWfKlrqF6O_h-Tg_R71VEcyK'
-);
-
-let initialSessionResolved = false;
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-  // Ignore the initial empty event until getSession() has completed.
-  if(event === 'INITIAL_SESSION' && !initialSessionResolved) return;
-  currentSession = session || null;
-  authReady = true;
-  updateAuthUI();
-});
-supabaseClient.auth.getSession().then(({data,error})=>{
-  if(error) console.error('Session check:', error.message);
-  currentSession = data?.session || null;
-  initialSessionResolved = true;
-  authReady = true;
-  updateAuthUI();
-}).catch(error=>{
-  console.error('Session check failed:', error);
-  initialSessionResolved = true;
-  authReady = true;
-  currentSession = null;
-  updateAuthUI();
-});
-
-document.getElementById('form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const submit = document.getElementById('submit');
-  const email = document.getElementById('email').value.trim();
-  const name = document.getElementById('name').value.trim();
-  submit.disabled = true;
-  submit.textContent = 'جارٍ إرسال الرابط...';
-  try {
-    const { error } = await supabaseClient.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: window.location.origin + window.location.pathname,
-        data: name ? { full_name: name } : undefined
-      }
-    });
-    if (error) throw error;
-    alert('تم إرسال رابط الدخول إلى بريدك الإلكتروني. افتح الرسالة واضغط على الرابط للدخول إلى كودك.');
-    closeModal();
-  } catch (error) {
-    alert('تعذر إرسال رابط الدخول: ' + (error.message || 'حدث خطأ غير متوقع'));
-  } finally {
-    submit.disabled = false;
-    submit.textContent = 'إرسال رابط الدخول';
-  }
-});
+const supabaseClient=window.supabase.createClient('https://pfhinnbtsqjmkwceyrra.supabase.co','sb_publishable_u-RKbPojWfKlrqF6O_h-Tg_R71VEcyK',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let authMode='login',sessionReady=false,currentSession=null;
+const videos={html:[],css:[]};
+function setTheme(theme,button){document.body.dataset.theme=theme;try{localStorage.setItem('codek-theme',theme)}catch(e){}document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));if(button)button.classList.add('active');else{const b=document.querySelector('.swatch[aria-label="'+({violet:'بنفسجي',blue:'أزرق',green:'أخضر',rose:'وردي',gold:'ذهبي',dark:'داكن'}[theme])+'"]');if(b)b.classList.add('active')}}
+(function(){let t='violet';try{t=localStorage.getItem('codek-theme')||'violet'}catch(e){}setTheme(t)})();
+function setAuthMode(mode){authMode=mode;const signup=mode==='signup';document.getElementById('authTitle').textContent=signup?'إنشاء حساب جديد':'تسجيل الدخول';document.getElementById('authDesc').textContent=signup?'اكتب اسمك وبريدك الإلكتروني علشان تبدأ رحلتك.':'أهلاً بعودتك! اكتب بريدك الإلكتروني للدخول إلى حسابك.';document.getElementById('nameField').style.display=signup?'block':'none';document.getElementById('fullName').required=signup;document.getElementById('emailBtn').textContent=signup?'إنشاء الحساب وإرسال الرابط':'إرسال رابط الدخول';document.getElementById('switchText').textContent=signup?'عندك حساب بالفعل؟':'معندكش حساب؟';document.getElementById('switchMode').textContent=signup?'تسجيل الدخول':'إنشاء حساب'}
+document.getElementById('switchMode').addEventListener('click',()=>setAuthMode(authMode==='login'?'signup':'login'));
+function updateUI(){const gate=document.getElementById('authGate');const home=document.getElementById('homePage');const header=document.querySelector('header');const footer=document.querySelector('footer');const coursePage=document.getElementById('coursePage');if(!sessionReady)return;const signed=!!currentSession;gate.classList.toggle('show',!signed);home.style.display=signed?'block':'none';header.style.display=signed?'block':'none';footer.style.display=signed?'block':'none';coursePage.style.display='none';document.getElementById('logoutBtn').style.display=signed?'inline-block':'none';}
+function showHome(){document.getElementById('homePage').style.display='block';document.getElementById('coursePage').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
+function openCourse(key){const names={html:'كورس HTML – أسامة الزيرو',css:'كورس CSS – أسامة الزيرو'};document.getElementById('homePage').style.display='none';document.getElementById('coursePage').style.display='block';document.getElementById('courseTitle').textContent=names[key];const grid=document.getElementById('videoGrid');grid.innerHTML='';if(!videos[key].length){grid.innerHTML='<div class="emptyvideos" style="grid-column:1/-1">📚 قائمة الفيديوهات هتظهر هنا. ابعتلي روابط الفيديوهات، وأنا هضيفها لك واحدة واحدة داخل مشغل الفيديو.</div>'}else{videos[key].forEach((v,i)=>{const card=document.createElement('article');card.className='videocard';const frame=document.createElement('iframe');frame.src=v.url;frame.title=v.title;frame.loading='lazy';frame.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share';frame.allowFullscreen=true;const h=document.createElement('h3');h.textContent=(i+1)+'. '+v.title;card.append(frame,h);grid.append(card)})}window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('courseSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.course').forEach(card=>{const match=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);card.style.display=match?'block':'none';if(match)shown++});document.getElementById('noResults').style.display=shown?'none':'block'});
+document.getElementById('googleBtn').addEventListener('click',async()=>{const b=document.getElementById('googleBtn');b.disabled=true;b.textContent='جارٍ فتح Google...';try{const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){alert('تعذر تسجيل الدخول بجوجل: '+e.message);b.disabled=false;b.textContent='🌐 المتابعة باستخدام Google'}});
+document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('emailBtn');const email=document.getElementById('email').value.trim();const name=document.getElementById('fullName').value.trim();b.disabled=true;b.textContent='جارٍ الإرسال...';try{const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,data:authMode==='signup'?{full_name:name}:{}}});if(error)throw error;alert('بعتنالك رابط آمن على بريدك الإلكتروني. افتح الرسالة واضغط عليه علشان تدخل CodeK.')}catch(err){alert('حصلت مشكلة: '+err.message)}finally{b.disabled=false;setAuthMode(authMode)}});
+async function logout(){await supabaseClient.auth.signOut();currentSession=null;updateUI();setAuthMode('login')}
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='INITIAL_SESSION'&&!sessionReady)return;currentSession=session||null;sessionReady=true;updateUI()});
+supabaseClient.auth.getSession().then(({data,error})=>{if(error)console.error(error);currentSession=data?.session||null;sessionReady=true;updateUI()}).catch(e=>{console.error(e);currentSession=null;sessionReady=true;updateUI()});
+setTimeout(()=>{const splash=document.getElementById('splash');if(splash)splash.remove()},2250);
 </script>
 </body></html>
