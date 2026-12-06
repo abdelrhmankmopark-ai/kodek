@@ -30,7 +30,15 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <body data-theme="violet">
 <div id="splash"><div class="splashlogo">K</div><div class="splashtext">مرحبًا بك في <span>CodeK</span></div><div class="splashsub">ابدأ رحلتك في عالم البرمجة</div><div class="loader"><i></i></div></div>
 <div id="authGate"><div class="authcard"><div class="brand">Code<b>K</b></div><h1 id="authTitle">أهلاً بيك في كودك</h1><p id="authDesc">سجّل دخولك أو أنشئ حساب وابدأ تتعلم البرمجة.</p>
-<form id="authForm"><div class="authfield"><label for="username">اسم المستخدم</label><input id="username" type="text" required minlength="3" maxlength="24" autocomplete="username" placeholder="اكتب اسم المستخدم"></div><div class="authfield"><label for="password">كلمة المرور</label><input id="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="8 أحرف على الأقل"></div><button class="btn primary" id="authBtn">تسجيل الدخول</button></form>
+<form id="authForm">
+<div class="authfield" id="nameField" style="display:none"><label for="fullName">الاسم الكامل</label><input id="fullName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك الكامل"></div>
+<div class="authfield"><label for="phone">رقم الموبايل</label><input id="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx أو +20..."></div>
+<div class="authfield" id="passwordField"><label for="password">كلمة المرور</label><input id="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="8 أحرف على الأقل"></div>
+<button class="btn primary" id="authBtn">تسجيل الدخول</button>
+</form>
+<div class="authfield" id="otpPanel" style="display:none"><label for="otpCode">كود التحقق المرسل برسالة SMS</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></div>
+<button class="btn primary" id="verifyOtpBtn" type="button" style="display:none">تأكيد الكود</button>
+<button class="btn secondary" id="smsModeBtn" type="button">الدخول بكود SMS بدل كلمة المرور</button>
 <div class="switchline"><span id="switchText">معندكش حساب؟</span> <button id="switchMode" type="button">إنشاء حساب</button></div></div></div>
 <header><div class="wrap nav"><a class="brand" href="#" onclick="showHome();return false">Code<b>K</b></a><nav class="navlinks"><a href="#about">عن البرمجة</a><a href="#courses">الكورسات</a></nav><div class="navright"><button class="btn ghost" id="logoutBtn" style="display:none" onclick="logout()">خروج</button></div></div></header>
 <main class="wrap" id="homePage">
@@ -54,18 +62,96 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const supabaseClient=window.supabase.createClient('https://pfhinnbtsqjmkwceyrra.supabase.co','sb_publishable_u-RKbPojWfKlrqF6O_h-Tg_R71VEcyK',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let authMode='login',sessionReady=false,currentSession=null;
+let authMode='login',authMethod='password',sessionReady=false,currentSession=null,pendingPhone=null;
 const videos={html:[],css:[]};
 function setTheme(theme,button){document.body.dataset.theme=theme;try{localStorage.setItem('codek-theme',theme)}catch(e){}document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));if(button)button.classList.add('active');else{const b=document.querySelector('.swatch[aria-label="'+({violet:'بنفسجي',blue:'أزرق',green:'أخضر',rose:'وردي',gold:'ذهبي',dark:'داكن'}[theme])+'"]');if(b)b.classList.add('active')}}
 (function(){let t='violet';try{t=localStorage.getItem('codek-theme')||'violet'}catch(e){}setTheme(t)})();
-function setAuthMode(mode){authMode=mode;const signup=mode==='signup';document.getElementById('authTitle').textContent=signup?'إنشاء حساب جديد':'تسجيل الدخول';document.getElementById('authDesc').textContent=signup?'اختار اسم مستخدم وكلمة مرور لحسابك.':'اكتب اسم المستخدم وكلمة المرور للدخول.';document.getElementById('password').autocomplete=signup?'new-password':'current-password';document.getElementById('authBtn').textContent=signup?'إنشاء الحساب':'تسجيل الدخول';document.getElementById('switchText').textContent=signup?'عندك حساب بالفعل؟':'معندكش حساب؟';document.getElementById('switchMode').textContent=signup?'تسجيل الدخول':'إنشاء حساب'}
+function normalizePhone(value){
+ let p=value.replace(/[\\s()-]/g,'');
+ if(/^01[0125][0-9]{8}$/.test(p)) return '+20'+p.slice(1);
+ if(/^201[0125][0-9]{8}$/.test(p)) return '+'+p;
+ if(/^\\+201[0125][0-9]{8}$/.test(p)) return p;
+ return null;
+}
+function setAuthMode(mode){
+ authMode=mode;authMethod='password';
+ const signup=mode==='signup';
+ document.getElementById('authTitle').textContent=signup?'إنشاء حساب جديد':'تسجيل الدخول';
+ document.getElementById('authDesc').textContent=signup?'اكتب اسمك ورقم موبايلك وأنشئ كلمة مرور.':'ادخل برقم الموبايل وكلمة المرور أو اطلب كود SMS.';
+ document.getElementById('nameField').style.display=signup?'block':'none';
+ document.getElementById('passwordField').style.display='block';
+ document.getElementById('password').required=true;
+ document.getElementById('smsModeBtn').style.display=signup?'none':'block';
+ document.getElementById('smsModeBtn').textContent='الدخول بكود SMS بدل كلمة المرور';
+ document.getElementById('authForm').style.display='block';
+ document.getElementById('otpPanel').style.display='none';
+ document.getElementById('verifyOtpBtn').style.display='none';
+ document.getElementById('authBtn').style.display='block';
+ document.getElementById('switchText').textContent=signup?'عندك حساب بالفعل؟':'معندكش حساب؟';
+ document.getElementById('switchMode').textContent=signup?'تسجيل الدخول':'إنشاء حساب';
+ document.getElementById('password').autocomplete=signup?'new-password':'current-password';
+}
 document.getElementById('switchMode').addEventListener('click',()=>setAuthMode(authMode==='login'?'signup':'login'));
-function updateUI(){const gate=document.getElementById('authGate');const home=document.getElementById('homePage');const header=document.querySelector('header');const footer=document.querySelector('footer');const coursePage=document.getElementById('coursePage');if(!sessionReady)return;const signed=!!currentSession;gate.classList.toggle('show',!signed);home.style.display=signed?'block':'none';header.style.display=signed?'block':'none';footer.style.display=signed?'block':'none';coursePage.style.display='none';document.getElementById('logoutBtn').style.display=signed?'inline-block':'none';}
-function showHome(){document.getElementById('homePage').style.display='block';document.getElementById('coursePage').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
-function openCourse(key){const names={html:'كورس HTML – أسامة الزيرو',css:'كورس CSS – أسامة الزيرو'};document.getElementById('homePage').style.display='none';document.getElementById('coursePage').style.display='block';document.getElementById('courseTitle').textContent=names[key];const grid=document.getElementById('videoGrid');grid.innerHTML='';if(!videos[key].length){grid.innerHTML='<div class="emptyvideos" style="grid-column:1/-1">📚 قائمة الفيديوهات هتظهر هنا. ابعتلي روابط الفيديوهات، وأنا هضيفها لك واحدة واحدة داخل مشغل الفيديو.</div>'}else{videos[key].forEach((v,i)=>{const card=document.createElement('article');card.className='videocard';const frame=document.createElement('iframe');frame.src=v.url;frame.title=v.title;frame.loading='lazy';frame.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share';frame.allowFullscreen=true;const h=document.createElement('h3');h.textContent=(i+1)+'. '+v.title;card.append(frame,h);grid.append(card)})}window.scrollTo({top:0,behavior:'smooth'})}
-document.getElementById('courseSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.course').forEach(card=>{const match=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);card.style.display=match?'block':'none';if(match)shown++});document.getElementById('noResults').style.display=shown?'none':'block'});
-async function usernameEmail(username){const normalized=username.trim().toLowerCase();const bytes=new TextEncoder().encode(normalized);const hash=await crypto.subtle.digest('SHA-256',bytes);const hex=Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');return 'u'+hex.slice(0,40)+'@login.codek.app'}
-document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('authBtn');const username=document.getElementById('username').value.trim();const password=document.getElementById('password').value;if(username.length<3){alert('اسم المستخدم لازم يكون 3 أحرف على الأقل.');return}if(password.length<8){alert('كلمة المرور لازم تكون 8 أحرف على الأقل.');return}b.disabled=true;b.textContent='جارٍ التحقق...';try{const email=await usernameEmail(username);if(authMode==='signup'){const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username,full_name:username}}});if(error)throw error;if(!data.session){alert('الحساب اتعمل، لكن تسجيل الدخول محتاج إيقاف تأكيد البريد من إعدادات Supabase.');return}currentSession=data.session;sessionReady=true;updateUI()}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentSession=data.session;sessionReady=true;updateUI()}}catch(err){let message=err.message||'حصل خطأ غير متوقع';if(/already registered|user already/i.test(message))message='اسم المستخدم ده مستخدم بالفعل. جرّب اسمًا تانيًا أو سجّل الدخول.';else if(/invalid login credentials/i.test(message))message='اسم المستخدم أو كلمة المرور غير صحيحة.';alert(message)}finally{b.disabled=false;b.textContent=authMode==='signup'?'إنشاء الحساب':'تسجيل الدخول'}});
+document.getElementById('smsModeBtn').addEventListener('click',async()=>{
+ const phone=normalizePhone(document.getElementById('phone').value.trim());
+ if(!phone){alert('اكتب رقم موبايل مصري صحيح، مثال 01012345678.');return}
+ const b=document.getElementById('smsModeBtn');b.disabled=true;b.textContent='جارٍ إرسال الكود...';
+ try{
+  const {error}=await supabaseClient.auth.signInWithOtp({phone,options:{shouldCreateUser:false}});
+  if(error)throw error;
+  pendingPhone=phone;
+  document.getElementById('authForm').style.display='none';
+  document.getElementById('smsModeBtn').style.display='none';
+  document.getElementById('otpPanel').style.display='block';
+  document.getElementById('verifyOtpBtn').style.display='block';
+  document.getElementById('authDesc').textContent='اكتب كود التحقق المكوّن من 6 أرقام الذي وصلك برسالة SMS.';
+ }catch(err){alert(err.message||'تعذر إرسال كود SMS.')}
+ finally{b.disabled=false;b.textContent='الدخول بكود SMS بدل كلمة المرور'}
+});
+document.getElementById('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const b=document.getElementById('authBtn'),phone=normalizePhone(document.getElementById('phone').value.trim()),password=document.getElementById('password').value;
+ if(!phone){alert('اكتب رقم موبايل مصري صحيح، مثال 01012345678.');return}
+ if(password.length<8){alert('كلمة المرور لازم تكون 8 أحرف على الأقل.');return}
+ b.disabled=true;b.textContent='جارٍ التحقق...';
+ try{
+  if(authMode==='signup'){
+   const fullName=document.getElementById('fullName').value.trim();
+   if(fullName.length<3){alert('اكتب اسمك الكامل.');return}
+   const {data,error}=await supabaseClient.auth.signUp({phone,password,options:{data:{full_name:fullName}}});
+   if(error)throw error;
+   if(data.session){currentSession=data.session;sessionReady=true;updateUI()}
+   else{
+    pendingPhone=phone;
+    document.getElementById('authForm').style.display='none';
+    document.getElementById('smsModeBtn').style.display='none';
+    document.getElementById('otpPanel').style.display='block';
+    document.getElementById('verifyOtpBtn').style.display='block';
+    document.getElementById('authDesc').textContent='تم إنشاء الحساب. اكتب كود SMS لتأكيد رقمك.';
+   }
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({phone,password});
+   if(error)throw error;
+   currentSession=data.session;sessionReady=true;updateUI();
+  }
+ }catch(err){
+  let message=err.message||'حصل خطأ غير متوقع';
+  if(/invalid login credentials/i.test(message))message='رقم الموبايل أو كلمة المرور غير صحيحة.';
+  if(/phone.*disabled|sms provider|provider.*not configured/i.test(message))message='تسجيل الهاتف أو مزود رسائل SMS غير مفعّل في إعدادات Supabase بعد.';
+  alert(message);
+ }finally{b.disabled=false;b.textContent=authMode==='signup'?'إنشاء الحساب':'تسجيل الدخول'}
+});
+document.getElementById('verifyOtpBtn').addEventListener('click',async()=>{
+ const token=document.getElementById('otpCode').value.trim(),b=document.getElementById('verifyOtpBtn');
+ if(!pendingPhone||!/^\\d{6}$/.test(token)){alert('اكتب كود التحقق المكوّن من 6 أرقام.');return}
+ b.disabled=true;b.textContent='جارٍ التأكيد...';
+ try{
+  const {data,error}=await supabaseClient.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+  if(error)throw error;
+  currentSession=data.session;sessionReady=true;updateUI();
+ }catch(err){alert(err.message||'الكود غير صحيح أو انتهت صلاحيته.')}
+ finally{b.disabled=false;b.textContent='تأكيد الكود'}
+});
 async function logout(){await supabaseClient.auth.signOut();currentSession=null;updateUI();setAuthMode('login')}
 supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='INITIAL_SESSION'&&!sessionReady)return;currentSession=session||null;sessionReady=true;updateUI()});
 supabaseClient.auth.getSession().then(({data,error})=>{if(error)console.error(error);currentSession=data?.session||null;sessionReady=true;updateUI()}).catch(e=>{console.error(e);currentSession=null;sessionReady=true;updateUI()});
