@@ -218,20 +218,25 @@ const supabaseClient = window.supabase.createClient(
   'sb_publishable_u-RKbPojWfKlrqF6O_h-Tg_R71VEcyK'
 );
 
+let initialSessionResolved = false;
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  // Ignore the initial empty event until getSession() has completed.
+  if(event === 'INITIAL_SESSION' && !initialSessionResolved) return;
+  currentSession = session || null;
+  authReady = true;
+  updateAuthUI();
+});
 supabaseClient.auth.getSession().then(({data,error})=>{
   if(error) console.error('Session check:', error.message);
   currentSession = data?.session || null;
+  initialSessionResolved = true;
   authReady = true;
   updateAuthUI();
 }).catch(error=>{
   console.error('Session check failed:', error);
+  initialSessionResolved = true;
   authReady = true;
   currentSession = null;
-  updateAuthUI();
-});
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  currentSession = session || null;
-  authReady = true;
   updateAuthUI();
 });
 
