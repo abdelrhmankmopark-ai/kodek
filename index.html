@@ -170,7 +170,26 @@ body[data-theme="dark"] .close{color:#f3f0e8}
 <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><h2 id="title">إنشاء حساب طالب</h2><p id="desc">ابدأ رحلتك في تعلم البرمجة.</p><form id="form"><div id="namewrap"><label for="name">الاسم</label><input id="name" autocomplete="name" placeholder="اسمك" required></div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required><button class="btn green" id="submit" type="submit">إرسال رابط الدخول</button></form><div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px"><span style="height:1px;background:var(--line);flex:1"></span>أو باستخدام<span style="height:1px;background:var(--line);flex:1"></span></div><button class="btn outline" id="googleBtn" type="button" style="width:100%;margin:0" onclick="googleSignIn()">🌐 المتابعة باستخدام Google</button><p style="text-align:center">مش محتاج كلمة مرور؛ افتح بريدك واضغط على رابط الدخول.</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function finishWelcome(){document.getElementById('welcomeSplash').style.display='none';document.getElementById('authGate').classList.add('show')}
+let authReady = false;
+let currentSession = null;
+function updateAuthUI(){
+  const splash = document.getElementById('welcomeSplash');
+  const gate = document.getElementById('authGate');
+  if(splash) splash.style.display = 'none';
+  if(!authReady) return;
+  if(currentSession){
+    gate.classList.remove('show');
+    document.body.classList.remove('auth-required');
+  }else{
+    gate.classList.add('show');
+    document.body.classList.add('auth-required');
+  }
+}
+function finishWelcome(){
+  const splash = document.getElementById('welcomeSplash');
+  if(splash) splash.style.display='none';
+  if(authReady) updateAuthUI();
+}
 setTimeout(finishWelcome,2150);
 function applyTheme(theme){document.body.dataset.theme=theme;const light=theme==='light';document.getElementById('themeToggle').textContent=light?'🌙 ليلي':'☀️ نهاري';document.getElementById('themeColor').content=light?'#f7f5ef':'#17191d';try{localStorage.setItem('codek-theme-v2',theme)}catch(e){}}
 function toggleTheme(){applyTheme(document.body.dataset.theme==='light'?'dark':'light')}
@@ -199,17 +218,21 @@ const supabaseClient = window.supabase.createClient(
   'sb_publishable_u-RKbPojWfKlrqF6O_h-Tg_R71VEcyK'
 );
 
-supabaseClient.auth.getSession().then(({data})=>{
-  if(data && data.session){
-    document.getElementById('welcomeSplash').style.display='none';
-    document.getElementById('authGate').classList.remove('show');
-  }
+supabaseClient.auth.getSession().then(({data,error})=>{
+  if(error) console.error('Session check:', error.message);
+  currentSession = data?.session || null;
+  authReady = true;
+  updateAuthUI();
+}).catch(error=>{
+  console.error('Session check failed:', error);
+  authReady = true;
+  currentSession = null;
+  updateAuthUI();
 });
 supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  if(session){
-    document.getElementById('authGate').classList.remove('show');
-    document.getElementById('welcomeSplash').style.display='none';
-  }
+  currentSession = session || null;
+  authReady = true;
+  updateAuthUI();
 });
 
 document.getElementById('form').addEventListener('submit', async e => {
